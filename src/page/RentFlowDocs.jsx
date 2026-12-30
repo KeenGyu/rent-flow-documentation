@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Callout, Code, Shot, Steps } from "./parts";
 import { SECTIONS } from "./sections";
+import Video from "./Video";
 
 const PAGES = [["home", "Home"], ["guide", "Get started"], ["docs", "Docs"], ["support", "Support"]];
 
@@ -28,8 +29,8 @@ function Nav({ page }) {
 
 // ── Home ────────────────────────────────────────────────────────────────────
 const START = [
-  ["#guide/landlord", "I'm a landlord", "Set up your accounts, units and leases, then invite your tenants."],
-  ["#guide/tenant", "I'm a tenant", "Make your account, pay rent and report problems."],
+  ["#guide/landlord", "I'm a landlord", "Watch the 2-minute video, then set up your accounts, units and leases."],
+  ["#guide/tenant", "I'm a tenant", "Watch the 2-minute video, then make your account and pay your rent."],
   ["#guide/developer", "I'm a developer", "Install RentFlow for a landlord and put it online."],
 ];
 const FEATURES = [
@@ -130,6 +131,7 @@ const link = (section, text) => <a href={`#docs/${section}`}>{text}</a>;
 
 const GUIDES = {
   landlord: { label: "I'm a landlord", note: "Set up and invite tenants", body: <>
+    <Video id="landlord" />
     <Callout>Your developer gives you the address of your RentFlow and your sign-in details. The sign-up form only makes tenant accounts.</Callout>
     <h2>1. Set up your details</h2>
     <Steps items={[
@@ -155,6 +157,7 @@ const GUIDES = {
     ]} />
   </> },
   tenant: { label: "I'm a tenant", note: "Pay rent and report problems", body: <>
+    <Video id="tenant" />
     <h2>1. Make your account</h2>
     <Steps items={[
       ["Open the address from your landlord", "It works in the browser of any phone or computer. There is nothing to install."],
@@ -214,7 +217,8 @@ function GuidePage({ part }) {
           <button key={id} type="button" aria-pressed={track === id} onClick={() => { window.location.assign(`#guide/${id}`); }}><b>{g.label}</b>{g.note}</button>
         ))}
       </div>
-      <div className="guide">{GUIDES[track].body}</div>
+      {/* key: a new player for each guide, so one never keeps the other's video */}
+      <div className="guide" key={track}>{GUIDES[track].body}</div>
     </main>
   );
 }

@@ -164,3 +164,21 @@ a.card:hover { background: var(--raised); border-color: #3a4945; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── Videos ── */
+.video { margin-bottom: 44px; }
+.video video { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; background: #000; }
+.video h2, .guide .video h2 { font-size: 20px; margin: 18px 0 4px; }
+.video p { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+.video ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.video button { display: flex; gap: 9px; min-height: 40px; align-items: center; padding: 7px 13px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font-size: 14px; text-align: left; cursor: pointer; }
+.video button:hover { background: var(--raised); }
+.video button span { color: var(--accent); font-variant-numeric: tabular-nums; }
+.video.tall { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 28px; align-items: center; }
+.video.tall h2 { margin-top: 0; }
+.video.tall ul { flex-direction: column; align-items: flex-start; }
+@media (max-width: 640px) {
+  .video.tall { display: block; }
+  .video.tall video { max-width: 340px; margin: 0 auto; }
+  .video.tall h2 { margin-top: 18px; }
+}
