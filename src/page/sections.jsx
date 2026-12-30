@@ -156,7 +156,7 @@ export const SECTIONS = [
     <h3>Preferences</h3>
     <ul>
       <li><strong>Currency</strong> changes the sign on every amount for you and your tenants: peso, US dollar or euro. The amounts are not converted, and notifications that were already sent keep their old sign.</li>
-      <li><strong>Notifications</strong> turns your pop-up alerts on or off. The bell always keeps the full list.</li>
+      <li><strong>Notifications</strong> turns your pop-up alerts on or off. The bell still keeps your list until you tap <strong>Delete all</strong> in it. That only deletes your own notifications and cannot be undone.</li>
     </ul>
     <h3>Your own name</h3>
     <p>The name at the top of each page is the person who is signed in. It is separate from your business name. Open <strong>Profile</strong> and tap <strong>Edit Profile</strong> to change it. Profile also shows your Business Details.</p>
