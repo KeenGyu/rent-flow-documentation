@@ -158,8 +158,8 @@ export const SECTIONS = [
       <li><strong>Currency</strong> changes the sign on every amount for you and your tenants: peso, US dollar or euro. The amounts are not converted, and notifications that were already sent keep their old sign.</li>
       <li><strong>Notifications</strong> turns your pop-up alerts on or off. The bell always keeps the full list.</li>
     </ul>
-    <h3>Your name</h3>
-    <p>Open <strong>Profile</strong> and tap <strong>Edit Profile</strong> to change the name shown at the top of each page.</p>
+    <h3>Your own name</h3>
+    <p>The name at the top of each page is the person who is signed in. It is separate from your business name. Open <strong>Profile</strong> and tap <strong>Edit Profile</strong> to change it. Profile also shows your Business Details.</p>
   </> },
 
   // ── Tenants ────────────────────────────────────────────────────────────
@@ -329,8 +329,7 @@ appSettings/maintenanceMode
       ["users/{uid}", `email, displayName, role ("admin" | "tenant"),
 status ("pending" | "approved" | "blocked"), emailVerified, createdAt,
 theme, notificationsEnabled
-tenant:  phone, emergencyContact, emergencyPhone, idType, idNumber
-admin:   company, location`],
+tenant:  phone, emergencyContact, emergencyPhone, idType, idNumber`],
       ["properties/{id}", `name, address, price, rentDueDay, bedrooms, bathrooms, description,
 status ("available" | "occupied" | "maintenance"),
 tenant, tenantId, tenantEmail, leaseId`],
